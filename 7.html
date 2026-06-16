@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Gradient Login Form</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #02020f;
+            --card-bg: #050515;
+            --text-main: #ffffff;
+            --text-muted: #71718a;
+            --link-color: #0099ff;
+            --accent-purple: #bd00ff;
+            --accent-blue: #00d2ff;
+            --gradient-primary: linear-gradient(90deg, #d000ff 0%, #00bfff 100%);
+            --border-glow: linear-gradient(135deg, #ff007f, #00f0ff);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Ambient background glow behind the card */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(189, 0, 255, 0.15);
+            filter: blur(120px);
+            top: 20%;
+            left: 30%;
+        }
+        body::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(0, 210, 255, 0.15);
+            filter: blur(120px);
+            bottom: 20%;
+            right: 30%;
+        }
+
+        /* Glowing Neon Outer Border Card */
+        .card-glow-wrapper {
+            position: relative;
+            padding: 3px; /* Controls border thickness */
+            border-radius: 24px;
+            background: var(--border-glow);
+            box-shadow: 0 0 20px rgba(255, 0, 127, 0.2), 0 0 40px rgba(0, 240, 255, 0.2);
+            width: 100%;
+            max-width: 420px;
+        }
+
+        /* Login Inner Container */
+        .login-container {
+            background-color: var(--card-bg);
+            border-radius: 21px; /* Slightly less than wrapper to fit perfectly */
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        /* Typography */
+        .login-header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #e000ff, #00e5ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .login-header p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 300;
+            margin-bottom: 35px;
+        }
+
+        /* Form Controls */
+        .form-group {
+            margin-bottom: 22px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--text-main);
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper i.input-icon {
+            position: absolute;
+            left: 15px;
+            color: var(--accent-purple);
+            font-size: 1.1rem;
+        }
+
+        .input-wrapper i.toggle-password {
+            position: absolute;
+            right: 15px;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .input-wrapper i.toggle-password:hover {
+            color: var(--text-main);
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 14px 15px 14px 45px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1.5px solid rgba(0, 229, 255, 0.2);
+            border-radius: 12px;
+            color: var(--text-main);
+            font-size: 0.9rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        /* Focused Input States - matches the dual neon styling */
+        .form-group:nth-child(1) input:focus {
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 10px rgba(0, 210, 255, 0.2);
+            background: rgba(0, 210, 255, 0.02);
+        }
+
+        .form-group:nth-child(2) input:focus {
+            border-color: var(--accent-purple);
+            box-shadow: 0 0 10px rgba(189, 0, 255, 0.2);
+            background: rgba(189, 0, 255, 0.02);
+        }
+
+        /* Remember & Forgot Row */
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.82rem;
+            margin-bottom: 25px;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-main);
+            cursor: pointer;
+        }
+
+        .remember-me input {
+            accent-color: var(--accent-blue);
+            cursor: pointer;
+            width: 15px;
+            height: 15px;
+        }
+
+        .forgot-pass {
+            color: var(--link-color);
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .forgot-pass:hover {
+            text-decoration: underline;
+            opacity: 0.9;
+        }
+
+        /* Primary Action Submit Button */
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: 12px;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(208, 0, 255, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(0, 191, 255, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(1px);
+        }
+
+        /* Divider */
+        .divider {
+            position: relative;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .divider::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1) 20%, rgba(255,255,255,0.1) 80%, transparent);
+            z-index: 1;
+        }
+
+        .divider span {
+            position: relative;
+            background-color: var(--card-bg);
+            padding: 0 15px;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            z-index: 2;
+        }
+
+        /* OAuth/Social Grid Container */
+        .social-login-grid {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .social-btn {
+            width: 65px;
+            height: 48px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .social-btn:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(0, 240, 255, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* Brand Colors for Icons */
+        .social-btn.google i { color: #ea4335; }
+        .social-btn.github i { color: #ffffff; }
+        .social-btn.facebook i { color: #1877f2; }
+        
+        .social-btn i {
+            font-size: 1.25rem;
+        }
+
+        /* Signup Redirect Footnote */
+        .signup-redirect {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .signup-redirect a {
+            color: #d000ff;
+            text-decoration: none;
+            font-weight: 500;
+            margin-left: 4px;
+        }
+
+        .signup-redirect a:hover {
+            text-decoration: underline;
+        }
+
+        
+    </style>
+</head>
+<body>
+
+    <div class="card-glow-wrapper">
+        <div class="login-container">
+            
+            <div class="login-header">
+                <h1>Login</h1>
+                <p>Enter your credentials to access your account</p>
+            </div>
+
+            <form action="#" method="POST" onsubmit="event.preventDefault();">
+                
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <div class="input-wrapper">
+                        <i class="fa-regular fa-envelope input-icon"></i>
+                        <input type="email" id="email" placeholder="Enter your email" required autocomplete="email">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-lock input-icon"></i>
+                        <input type="password" id="password" placeholder="Enter your password" required>
+                        <i class="fa-regular fa-eye toggle-password" onclick="togglePassVisibility()"></i>
+                    </div>
+                </div>
+
+                <div class="form-options">
+                    <label class="remember-me">
+                        <input type="checkbox" id="remember">
+                        <span>Remember Me</span>
+                    </label>
+                    <a href="#" class="forgot-pass">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="submit-btn">Login</button>
+            </form>
+
+            <div class="divider">
+                <span>or continue with</span>
+            </div>
+
+            <div class="social-login-grid">
+                <div class="social-btn google" aria-label="Log in with Google">
+                    <i class="fa-brands fa-google"></i>
+                </div>
+                <div class="social-btn github" aria-label="Log in with GitHub">
+                    <i class="fa-brands fa-github"></i>
+                </div>
+                <div class="social-btn facebook" aria-label="Log in with Facebook">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </div>
+            </div>
+
+            <div class="signup-redirect">
+                Don't have an account?<a href="#">Sign Up</a>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function togglePassVisibility() {
+            const passwordField = document.getElementById('password');
+            const toggleIcon = document.querySelector('.toggle-password');
+            
+            if (passwordField.type === 'password') {
+                passwordField.type = 'text';
+                toggleIcon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                passwordField.type = 'password';
+                toggleIcon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        }
+    </script>
+</body>
+</html>

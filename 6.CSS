@@ -1,0 +1,1473 @@
+/* ==========================================================================
+   1. RESET & SYSTEM STYLES
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', -apple-system, sans-serif;
+}
+
+body {
+    background-color: #0b0f19;
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   2. NAVBAR (ពណ៌ខៀវ មានពន្លឺរត់ និងប៊ូតុងលោតផុស)
+   ========================================================================== */
+.navbar {
+    background: linear-gradient(90deg, #0284c7, #0369a1, #38bdf8, #0284c7);
+    background-size: 200% auto;
+    padding: 18px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 30px rgba(56, 189, 248, 0.25);
+    animation: glowMove 5s linear infinite;
+}
+
+@keyframes glowMove {
+    0% {
+        background-position: 0% center;
+    }
+
+    100% {
+        background-position: 200% center;
+    }
+}
+
+.nav-container {
+    width: 90%;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: #cbd5e1;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: #e2e8f0;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.nav-links a.active,
+.nav-links a:hover {
+    color: #fff;
+    border-bottom: 2px solid #fff;
+}
+
+.btn-get-started {
+    background-color: #ffffff;
+    color: #0284c7;
+    padding: 10px 24px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    box-shadow: 0 5px 0px #025a87;
+    position: relative;
+    top: 0;
+    transition: all 0.1s ease;
+}
+
+.btn-get-started:active {
+    top: 5px;
+    box-shadow: 0 0px 0px #025a87, inset 0 3px 6px rgba(0, 0, 0, 0.3);
+    transform: scale(0.97);
+}
+
+/* ==========================================================================
+   3. TECH BANNER STYLES (ទំហំធំ ស្តង់ដារ Premium)
+   ========================================================================== */
+.tech-banner {
+    width: 95%;
+    max-width: 1400px;
+    min-height: 550px;
+    margin: 40px auto;
+    padding: 40px 60px;
+    background: radial-gradient(circle, #0284c7 0%, #0369a1 60%, #075985 100%);
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+}
+
+.top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 15px;
+}
+
+.main-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    width: 50px;
+    height: 50px;
+    background: #fff;
+    color: #0369a1;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 32px;
+    font-weight: 900;
+}
+
+.brand-name {
+    font-size: 22px;
+    font-weight: 900;
+    block-size: auto;
+}
+
+.small-text {
+    font-size: 10px;
+    display: block;
+    color: #e0f2fe;
+}
+
+.brands-logos {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.brand-icon {
+    font-size: 22px;
+    color: #cbd5e1;
+}
+
+.brand-capsule {
+    background: #002c77;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.main-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    margin: 40px 0;
+}
+
+.info-side {
+    flex: 1.2;
+}
+
+.subtitle {
+    color: #38bdf8;
+    font-size: 18px;
+    letter-spacing: 2px;
+}
+
+.main-title {
+    font-size: 48px;
+    font-weight: 900;
+    line-height: 1.1;
+    margin: 10px 0;
+}
+
+.sub-title {
+    font-size: 16px;
+    color: #e0f2fe;
+    margin-bottom: 20px;
+}
+
+.service-list {
+    list-style: none;
+}
+
+.service-list li {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.dash {
+    color: #38bdf8;
+}
+
+.cta-container {
+    margin-top: 30px;
+}
+
+.btn-quote {
+    background: linear-gradient(to right, #0284c7, #38bdf8);
+    color: white;
+    padding: 12px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ប្រអប់គ្រប់គ្រងរូបភាព Banner */
+.devices-side {
+    flex: 0.8;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.banner-img {
+    width: 100%;
+    max-width: 520px;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.4));
+}
+
+.bottom-bar {
+    background-color: #025a87;
+    margin: 0 -60px -40px -60px;
+    padding: 15px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    border-top: 2px solid #38bdf8;
+}
+
+.web-url {
+    font-size: 16px;
+    font-weight: 900;
+}
+
+.social-links {
+    display: flex;
+    gap: 15px;
+}
+
+/* ==========================================================================
+   4. PRODUCT GRID (ប្រព័ន្ធកាតទាំង ៦ តាមរូបមន្តមិនឱ្យខុស CSS)
+   ========================================================================== */
+.product-container {
+    width: 95%;
+    max-width: 1400px;
+    margin: 80px auto;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 28px;
+    color: #38bdf8;
+    margin-bottom: 50px;
+    letter-spacing: 1px;
+}
+
+/* ប្រព័ន្ធ Grid ឆ្លាតវៃ បត់បែនតាមចំនួនកាតស្វ័យប្រវត្ត */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 30px;
+}
+
+.product-card {
+    background-color: #111827;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+    padding: 28px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+}
+
+/* ពណ៌តាមលំដាប់ប្រភេទកាត */
+.card-gaming {
+    border-top: 4px solid #ef4444;
+}
+
+.card-gaming:hover {
+    box-shadow: 0 12px 30px rgba(239, 68, 68, 0.15);
+}
+
+.card-coding {
+    border-top: 4px solid #3b82f6;
+}
+
+.card-coding:hover {
+    box-shadow: 0 12px 30px rgba(59, 130, 246, 0.15);
+}
+
+.card-learning {
+    border-top: 4px solid #a855f7;
+}
+
+.card-learning:hover {
+    box-shadow: 0 12px 30px rgba(168, 85, 247, 0.15);
+}
+
+.card-battery {
+    border-top: 4px solid #10b981;
+}
+
+.card-battery:hover {
+    box-shadow: 0 12px 30px rgba(16, 185, 129, 0.15);
+}
+
+.card-creation {
+    border-top: 4px solid #f97316;
+}
+
+.card-creation:hover {
+    box-shadow: 0 12px 30px rgba(249, 115, 22, 0.15);
+}
+
+.card-rounder {
+    border-top: 4px solid #06b6d4;
+}
+
+.card-rounder:hover {
+    box-shadow: 0 12px 30px rgba(6, 182, 212, 0.15);
+}
+
+.card-badge {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+.badge-gaming {
+    background: rgba(239, 68, 68, 0.12);
+    color: #ef4444;
+}
+
+.badge-coding {
+    background: rgba(59, 130, 246, 0.12);
+    color: #3b82f6;
+}
+
+.badge-learning {
+    background: rgba(168, 85, 247, 0.12);
+    color: #a855f7;
+}
+
+.badge-battery {
+    background: rgba(16, 185, 129, 0.12);
+    color: #10b981;
+}
+
+.badge-creation {
+    background: rgba(249, 115, 22, 0.12);
+    color: #f97316;
+}
+
+.badge-rounder {
+    background: rgba(6, 182, 212, 0.12);
+    color: #06b6d4;
+}
+
+.product-name {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.product-tagline {
+    font-size: 12px;
+    color: #94a3b8;
+    margin: 4px 0 20px 0;
+}
+
+/* ប្រអប់គ្រប់គ្រងទំហំរូបភាពកុំព្យូទ័រក្នុងកាត */
+.product-img-wrapper {
+    height: 160px;
+    background-color: #1f2937;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 22px;
+    padding: 15px;
+    overflow: hidden;
+}
+
+.laptop-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.specs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.specs-grid span {
+    background-color: #1f2937;
+    padding: 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    text-align: center;
+    color: #cbd5e1;
+}
+
+.best-for h4 {
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 12px;
+}
+
+.best-for ul {
+    list-style: none;
+}
+
+.best-for ul li {
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: #e2e8f0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.best-for ul li i {
+    color: #10b981;
+}
+
+/* ==========================================================================
+   5. RESPONSIVE MEDIA QUERIES
+   ========================================================================== */
+@media (max-width: 992px) {
+    .tech-banner {
+        padding: 30px;
+    }
+
+    .main-title {
+        font-size: 38px;
+    }
+
+    .bottom-bar {
+        margin: 0 -30px -30px -30px;
+        padding: 15px 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+    }
+
+    .tech-banner {
+        width: 92%;
+        padding: 25px 20px;
+    }
+
+    .top-row,
+    .main-content,
+    .bottom-bar {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+
+    .devices-side {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .banner-img {
+        max-width: 320px;
+    }
+
+    .bottom-bar {
+        margin: 0 -20px -25px -20px;
+        padding: 15px 20px;
+        gap: 10px;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   កែប្រែទំហំអក្សរក្នុង NAVBAR (Menu Links)
+   ========================================================================== */
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+    /* បន្ថយគម្លាតរវាង Menu បន្តិច */
+}
+
+.nav-links a {
+    color: #e2e8f0;
+    text-decoration: none;
+    font-weight: 500;
+
+    /* កំណត់ទំហំអក្សរឱ្យតូចល្មមស្អាត (ស្តង់ដារគឺ 14px - 15px) */
+    font-size: 14px;
+
+    letter-spacing: 0.5px;
+    /* បន្ថែមគម្លាតចន្លោះតួអក្សរបន្តិចឱ្យមើលទៅទំនើប */
+    transition: color 0.2s ease;
+}
+
+
+/* ==========================================================================
+   កែប្រែទំហំអក្សរក្នុង TECH BANNER (Service List)
+   ========================================================================== */
+.service-list {
+    list-style: none;
+    margin-top: 15px;
+}
+
+.service-list li {
+    font-weight: bold;
+    color: #ffffff;
+
+    /* បង្រួមទំហំអក្សរបញ្ជីសេវាកម្មឱ្យតូចជាងមុន (ពី 20px មកនៅត្រឹម 16px) */
+    font-size: 16px;
+
+    margin-bottom: 10px;
+    /* គម្លាតរវាងជួរនីមួយៗ */
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dash {
+    color: #38bdf8;
+    font-weight: 900;
+}
+
+
+/* ==========================================================================
+   កែប្រែទំហំអក្សរក្នុង PRODUCT CARD (Best For List)
+   ========================================================================== */
+.catalog-best-use ul li {
+    font-weight: normal;
+    color: #e2e8f0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    /* បង្រួមអក្សររៀបរាប់ក្នុងកាតកុំព្យូទ័រឱ្យនៅតូចងាយស្រួលអាន */
+    font-size: 13px;
+
+    margin-bottom: 6px;
+}
+
+/* ==========================================================================
+   2. NAVBAR (ទំហំធំពិសេស - Extra Large Links)
+   ========================================================================== */
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 45px;
+    /* បង្កើនគម្លាតឱ្យឆ្ងាយពីគ្នាខ្លាំង កុំឱ្យជាន់គ្នាពេលអក្សរធំ */
+    align-items: center;
+}
+
+.nav-links a {
+    color: #e2e8f0;
+    text-decoration: none;
+
+    font-size: 24px;
+    /* ដំឡើងដល់ 24px (ធំខ្លាំង) */
+    font-weight: 800;
+    /* ធ្វើឱ្យអក្សរក្រាស់ខ្លាំង (Extra Bold) */
+    text-transform: uppercase;
+    /* ធ្វើឱ្យអក្សរធំទាំងអស់ (Capitalize) ដើម្បីឱ្យកាន់តែលេចធ្លោ */
+    letter-spacing: 1px;
+
+    transition: all 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #ffffff;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+    /* បន្ថែមពន្លឺតិចៗពេល Hover */
+    transform: scale(1.1);
+    /* ឱ្យវារីកធំជាងមុនបន្តិចទៀតពេលដាក់ Mouse ពីលើ */
+}
+
+/* ប៊ូតុង Get Started ក៏ត្រូវតែធំតាមហ្នឹងដែរ */
+.btn-get-started {
+    background-color: #ffffff;
+    color: #0284c7;
+    padding: 15px 35px;
+    /* រីកទំហំប្រអប់ប៊ូតុង */
+    border-radius: 50px;
+    font-weight: 800;
+    font-size: 20px;
+    /* អក្សរក្នុងប៊ូតុង 20px */
+    box-shadow: 0 6px 0px #025a87;
+    transition: all 0.1s ease;
+}
+
+/* ==========================================================================
+   2. NAVBAR (ចលនាភ្លឺ Glowing ទំនើបបែប Neon Cyberpunk)
+   ========================================================================== */
+.navbar {
+    /* បង្កើត Background ដែលមានលាយពណ៌ពន្លឺ Neon រត់កាត់ */
+    background: linear-gradient(90deg, #0284c7, #38bdf8, #0ea5e9, #a855f7, #0284c7);
+    background-size: 400% 400%;
+    /* បង្កើនទំហំដើម្បីឱ្យពណ៌រត់បានរលូន */
+    padding: 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    /* បន្ថែមស្រមោលពន្លឺព្រិលៗ (Neon Glow Box Shadow) ជុំវិញ Navbar */
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.6),
+        0 0 40px rgba(168, 85, 247, 0.4);
+
+    /* ហៅចលនាអានីមេហ្សិនឱ្យដំណើរការ */
+    animation: navbarGlowPulse 6s ease infinite;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* គណនីចលនា (Keyframes) ធ្វើឱ្យពណ៌រត់ផង និងបញ្ចេញពន្លឺព្រិចៗផង */
+@keyframes navbarGlowPulse {
+    0% {
+        background-position: 0% 50%;
+        box-shadow: 0 0 15px rgba(56, 189, 248, 0.5), 0 0 30px rgba(168, 85, 247, 0.3);
+    }
+
+    50% {
+        background-position: 100% 50%;
+        /* ពេលដល់ពាក់កណ្តាល ចលនាពន្លឺនឹងរីកធំជាងមុន (Pulse Effect) */
+        box-shadow: 0 0 30px rgba(56, 189, 248, 0.8), 0 0 50px rgba(168, 85, 247, 0.6);
+    }
+
+    100% {
+        background-position: 0% 50%;
+        box-shadow: 0 0 15px rgba(56, 189, 248, 0.5), 0 0 30px rgba(168, 85, 247, 0.3);
+    }
+}
+
+.nav-container {
+    width: 90%;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* អក្សរ Logo មានពន្លឺ Glowing ដែរ */
+.logo {
+    font-size: 26px;
+    font-weight: 800;
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+.logo span {
+    color: #cbd5e1;
+    text-shadow: none;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 40px;
+    align-items: center;
+}
+
+.nav-links a {
+    color: #e2e8f0;
+    text-decoration: none;
+    font-size: 24px;
+    /* រក្សាទុកទំហំធំតាមដែលអ្នកចង់បាន */
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+/* ពេលដាក់ Mouse ពីលើអក្សរ Menu ឱ្យវាបញ្ចេញពន្លឺខ្លាំង */
+.nav-links a:hover,
+.nav-links a.active {
+    color: #ffffff;
+    text-shadow: 0 0 15px #ffffff, 0 0 30px #38bdf8;
+    /* Glowing អក្សរ */
+    transform: translateY(-2px);
+}
+
+/* ប៊ូតុង Get Started ក៏មានចលនាភ្លឺឆ្វេចឆ្វាចដែរ */
+.btn-get-started {
+    background-color: #ffffff;
+    color: #0284c7;
+    padding: 14px 32px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 18px;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+    position: relative;
+    top: 0;
+    transition: all 0.2s ease;
+}
+
+.btn-get-started:hover {
+    box-shadow: 0 0 25px #ffffff, 0 0 40px #38bdf8;
+    transform: scale(1.05);
+}
+
+.btn-get-started:active {
+    top: 3px;
+    transform: scale(0.98);
+}
+/* ==========================================================================
+   2. NAVBAR & ALL LINKS STYLES (ទំហំធំពិសេស និងមានចលនាភ្លឺ Glowing)
+   ========================================================================== */
+.navbar {
+    background: linear-gradient(90deg, #0284c7, #38bdf8, #0ea5e9, #a855f7, #0284c7);
+    background-size: 400% 400%;
+    padding: 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.6), 
+                0 0 40px rgba(168, 85, 247, 0.4);
+    animation: navbarGlowPulse 6s ease infinite;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+@keyframes navbarGlowPulse {
+    0% {
+        background-position: 0% 50%;
+        box-shadow: 0 0 15px rgba(56, 189, 248, 0.5), 0 0 30px rgba(168, 85, 247, 0.3);
+    }
+    50% {
+        background-position: 100% 50%;
+        box-shadow: 0 0 30px rgba(56, 189, 248, 0.8), 0 0 50px rgba(168, 85, 247, 0.6);
+    }
+    100% {
+        background-position: 0% 50%;
+        box-shadow: 0 0 15px rgba(56, 189, 248, 0.5), 0 0 30px rgba(168, 85, 247, 0.3);
+    }
+}
+
+.nav-container {
+    width: 90%;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* ឡូហ្គោមានពន្លឺព្រិចៗ */
+.logo { 
+    font-size: 28px; 
+    font-weight: 800; 
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+.logo span { color: #cbd5e1; text-shadow: none; }
+
+.nav-links { 
+    display: flex; 
+    list-style: none; 
+    gap: 40px; 
+    align-items: center;
+}
+
+/* --------------------------------------------------------------------------
+   ស្ទីល Link នៅក្នុង Menu (ធំខ្លាំង & Glowing)
+   -------------------------------------------------------------------------- */
+.nav-links a { 
+    color: #e2e8f0; 
+    text-decoration: none; 
+    font-size: 24px;        /* ទំហំធំច្បាស់ក្រឡែត */
+    font-weight: 800;       /* អក្សរក្រាស់ខ្លាំង */
+    text-transform: uppercase; 
+    letter-spacing: 1px;    
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+/* ពេល Hover លើ Link ក្នុង Navbar ឱ្យបញ្ចេញពន្លឺ Glow */
+.nav-links a:hover,
+.nav-links a.active { 
+    color: #ffffff; 
+    text-shadow: 0 0 15px #ffffff, 0 0 30px #38bdf8; 
+    transform: translateY(-2px);
+}
+
+/* បន្ថែមបន្ទាត់រត់ខាងក្រោម Link ពេល Hover */
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    bottom: -5px;
+    left: 0;
+    background-color: #ffffff;
+    box-shadow: 0 0 10px #38bdf8;
+    transition: width 0.3s ease;
+}
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   ស្ទីល Link ប៊ូតុង Get Started (Link ប៊ូតុងធំមានពន្លឺ)
+   -------------------------------------------------------------------------- */
+.btn-get-started {
+    background-color: #ffffff;
+    color: #0284c7;
+    padding: 14px 32px;     
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 18px;        
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+    position: relative;
+    top: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+}
+.btn-get-started:hover {
+    box-shadow: 0 0 25px #ffffff, 0 0 40px #38bdf8;
+    transform: scale(1.05);
+}
+.btn-get-started:active {
+    top: 3px;
+    transform: scale(0.98);
+}
+
+/* --------------------------------------------------------------------------
+   ស្ទីល Link ប៊ូតុង Get Free Quote (នៅក្នុង Tech Banner)
+   -------------------------------------------------------------------------- */
+.btn-quote {
+    background: linear-gradient(to right, #0284c7, #38bdf8); 
+    color: white; 
+    padding: 14px 35px; 
+    border-radius: 50px; 
+    text-decoration: none; 
+    font-weight: 700; 
+    font-size: 18px;       /* ដំឡើងទំហំឱ្យធំសមស្រប */
+    display: inline-flex; 
+    align-items: center; 
+    gap: 10px;
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+    transition: all 0.3s ease;
+}
+.btn-quote:hover {
+    box-shadow: 0 0 25px rgba(56, 189, 248, 0.8), 0 0 40px rgba(168, 85, 247, 0.5);
+    transform: scale(1.05) translateY(-2px);
+    color: #ffffff;
+}
+
+
+
+/* ==========================================================================
+   3. TECH BANNER STYLES (ទំហំស្តង់ដារល្មមស្អាត និងរត់មកចំកណ្តាល Website)
+   ========================================================================== */
+img {
+    /* ១. កំណត់ទទឹងឱ្យសមល្មម មិនឱ្យរីកធំពេកទេ (ទំហំស្តង់ដារ Container ទូទៅ) */
+    width: 90%;
+    max-width: 1140px; 
+    
+    /* ២. កូដ 'auto' សងខាងនេះហើយ ដែលជួយរុញប្រអប់ Banner ឱ្យមកចំកណ្តាលអេក្រង់ */
+    margin: 50px auto; 
+    
+    /* កម្ពស់ និង Space ខាងក្នុងប្រអប់ */
+    min-height: 480px; 
+    padding: 40px 50px;
+    
+    /* ការតុបតែងពណ៌ និងជ្រុងមូល */
+    background: radial-gradient(circle at 85% 50%, #0369a1 0%, #075985 60%, #0b0f19 100%);
+    border-radius: 16px;
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(56, 189, 248, 0.15);
+}
+
+/* ផ្នែក Content ឆ្វេង (អក្សរ) - ស្តាំ (រូបភាព) */
+.main-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px; /* បង្កើតគម្លាតចន្លោះអក្សរ និងរូបភាពឱ្យមាន Space ងាយស្រួលមើល */
+    margin: 25px 0;
+}
+
+/* ផ្នែកគ្រប់គ្រងអក្សរខាងឆ្វេង */
+.info-side {
+    flex: 1.1; 
+}
+
+.main-title {
+    font-size: 42px; /* ទំហំអក្សរល្មមស្អាត មិនធំពេក មិនតូចពេក */
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+}
+
+.sub-title {
+    font-size: 15px;
+    color: #cbd5e1;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+/* ផ្នែកគ្រប់គ្រងរូបភាពខាងស្តាំ */
+.devices-side {
+    flex: 0.9;
+    display: flex;
+    justify-content: flex-end; /* រុញរូបភាពទៅកៀនខាងស្តាំ */
+    align-items: center;
+}
+
+.banner-img {
+    width: 100%;
+    max-width: 440px; /* កំណត់ទំហំរូបភាពឡបថបឱ្យសមល្មមជាមួយ Layout ថ្មី */
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.6));
+}
+
+/* របារព័ត៌មានខាងក្រោមបង្អស់ */
+.bottom-bar {
+    background-color: #025a87;
+    /* ទាញកៀនឆ្វេងស្តាំ និងបាតឱ្យរត់ទៅបុកគែម .tech-banner វិញ (លុប Padding សងខាង) */
+    margin: 0 -50px -40px -50px; 
+    padding: 15px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    border-top: 1px solid #38bdf8;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (សម្រាប់អេក្រង់ Tablet និងទូរស័ព្ទ)
+   ========================================================================== */
+@media (max-width: 992px) {
+    .tech-banner {
+        padding: 35px 40px;
+    }
+    .main-title {
+        font-size: 36px;
+    }
+    .banner-img {
+        max-width: 380px;
+    }
+    .bottom-bar {
+        margin: 0 -40px -35px -40px;
+        padding: 15px 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .tech-banner {
+        width: 92%; /* រក្សាគម្លាតសងខាងបន្តិចពេលមើលលើទូរស័ព្ទ */
+        padding: 30px 20px;
+    }
+    
+    /* ធ្លាក់រូបភាពមកក្រោមអក្សរវិញនៅពេលអេក្រង់តូចជាង 768px */
+    .main-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 30px;
+    }
+    
+    .devices-side {
+        justify-content: center; /* ដាក់រូបភាពចំកណ្តាលនៅលើទូរស័ព្ទ */
+        width: 100%;
+    }
+    
+    .banner-img {
+        max-width: 300px;
+    }
+    
+    .bottom-bar {
+        flex-direction: column;
+        gap: 12px;
+        margin: 0 -20px -30px -20px;
+        padding: 15px 20px;
+        text-align: center;
+    }
+}
+
+
+
+/* ==========================================================================
+   3. TECH BANNER STYLES (រាងទ្រវែងទូលាយ - Wide & Premium Banner)
+   ========================================================================== */
+.banner-img {
+    /* ១. បង្កើនទទឹងឱ្យលាតសន្ធឹងវែងជាងមុន (ទំហំស្តង់ដារ Wide Container) */
+    width: 94%;
+    max-width: 1320px; 
+    
+    /* ២. បន្ថយកម្ពស់បន្តិច ដើម្បីបង្កើតរាងទ្រវែង (Wide Aspect Ratio) */
+    min-height: 420px; 
+    
+    /* រក្សាប្រអប់ឱ្យនៅចំកណ្តាល Website ដដែល */
+    margin: 50px auto; 
+    
+    /* កំណត់ Space ខាងក្នុង (Padding លើ-ក្រោម 35px, ឆ្វេង-ស្តាំ 60px ដើម្បីឱ្យរាងកាន់តែវែង) */
+    padding: 35px 60px;
+    
+    /* ការតុបតែងពណ៌ Background លាយពន្លឺបែប Cyberpunk */
+    background: radial-gradient(circle at 85% 50%, #0369a1 0%, #075985 60%, #0b0f19 100%);
+    border-radius: 16px;
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.55);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(56, 189, 248, 0.15);
+}
+
+/* ផ្នែក Content ឆ្វេង-ស្តាំ */
+.main-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px; /* បង្កើនគម្លាតខ្យល់ឱ្យកាន់តែទូលាយសមនឹងរាងវែង */
+    margin: 20px 0;
+}
+
+/* ផ្នែកអក្សរខាងឆ្វេង */
+.info-side {
+    flex: 1.3; /* ផ្តល់ផ្ទៃឱ្យវែងទូលាយសម្រាប់ហូរអក្សរ */
+}
+
+.main-title {
+    font-size: 46px; /* ទំហំអក្សរធំច្បាស់ ល្មមស្អាតជាមួយប្រអប់វែង */
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+}
+
+.sub-title {
+    font-size: 16px;
+    color: #cbd5e1;
+    margin-bottom: 20px;
+    line-height: 1.5;
+    max-width: 90%; /* មិនឱ្យអក្សរហូរវែងដាច់ភ្នែកពេកទេ */
+}
+
+/* ផ្នែករូបភាពកុំព្យូទ័រខាងស្តាំ */
+.devices-side {
+    flex: 0.7;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.banner-img {
+    width: 100%;
+    max-width: 450px; /* ទំហំរូបភាពសមល្មមអណ្តែតលើផ្ទៃខាងស្តាំ */
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 20px 35px rgba(0, 0, 0, 0.65));
+}
+
+/* របារបាតខាងក្រោម */
+.bottom-bar {
+    background-color: #025a87;
+    /* ទាញឱ្យរត់បុកគែមឆ្វេងស្តាំ 60px និងបាត 35px របស់ .tech-banner */
+    margin: 0 -60px -35px -60px; 
+    padding: 15px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    border-top: 1px solid #38bdf8;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (ការបត់បែនលើអេក្រង់តូច)
+   ========================================================================== */
+@media (max-width: 1200px) {
+    .main-title {
+        font-size: 40px;
+    }
+}
+
+@media (max-width: 992px) {
+    .tech-banner {
+        padding: 30px 40px;
+    }
+    .main-title {
+        font-size: 34px;
+    }
+    .banner-img {
+        max-width: 380px;
+    }
+    .bottom-bar {
+        margin: 0 -40px -30px -40px;
+        padding: 15px 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .tech-banner {
+        width: 92%;
+        padding: 30px 20px;
+        min-height: auto; /* លើទូរស័ព្ទឱ្យវាហូរតាមកម្ពស់ជាក់ស្តែងវិញ */
+    }
+    
+    /* ធ្លាក់មកជាជួរឈរវិញលើទូរស័ព្ទដៃ */
+    .main-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 25px;
+    }
+    
+    .devices-side {
+        justify-content: center;
+        width: 100%;
+    }
+    
+    .banner-img {
+        max-width: 280px;
+    }
+    
+    .bottom-bar {
+        flex-direction: column;
+        gap: 12px;
+        margin: 0 -20px -30px -20px;
+        padding: 15px 20px;
+        text-align: center;
+    }
+}
+
+
+
+
+
+/* ==========================================================================
+   1. BOX STYLE (ប្រអប់ដែលមានពន្លឺ Neon រត់ជុំវិញគែម)
+   ========================================================================== */
+.custom-box {
+    width: 350px;
+    height: 250px;
+    background: #0b0f19; /* ពណ៌ផ្ទៃខាងក្នុងប្រអប់ */
+    border-radius: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    /* ❗ សំខាន់ខ្លាំង៖ ត្រូវមាន position: relative និង overflow: hidden เพื่อគ្រប់គ្រងពន្លឺរត់ */
+    position: relative;
+    overflow: hidden;
+    
+    /* បន្ថែមស្រមោលព្រាលៗជុំវិញប្រអប់ */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* --------------------------------------------------------------------------
+   ២. បង្កើតបន្ទះពណ៌សម្រាប់បង្វិល (LED Strip)
+   -------------------------------------------------------------------------- */
+.custom-box::before {
+    content: '';
+    position: absolute;
+    /* កំណត់ទំហំឱ្យធំជាងប្រអប់ ដើម្បីឱ្យវាគ្របដណ្តប់ផ្ទៃពេលវិល */
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    
+    /* កំណត់ពណ៌ពន្លឺដែលចង់ឱ្យរត់ (ឧទាហរណ៍៖ ខៀវ លាយ ស្វាយ) */
+    background: conic-gradient(
+        transparent, 
+        #38bdf8, 
+        #a855f7, 
+        transparent 30%
+    );
+    
+    /* ហៅចលនា Keyframe ឱ្យដំណើរការ (វិល 360 ដឺក្រេ គ្មានឈប់) */
+    animation: borderRotate 4s linear infinite;
+    z-index: 1;
+}
+
+/* --------------------------------------------------------------------------
+   ៣. បង្កើតប្រអប់ខ្មៅមកគ្របពីលើ ដើម្បីបង្ហាញតែខ្សែបន្ទាត់គែមស្តើងៗ 2px
+   -------------------------------------------------------------------------- */
+.custom-box::after {
+    content: '';
+    position: absolute;
+    /* ឃ្លាតពីគែមក្រៅ 2px ដើម្បីទុកលំហរឱ្យពន្លឺរត់ចេញមក (កម្រាស់ Border) */
+    inset: 2px; 
+    background: #0b0f19; /* ត្រូវតែពណ៌ដូច Background របស់ប្រអប់ */
+    border-radius: 14px; /* មូលតូចជាងគែមក្រៅបន្តិច */
+    z-index: 1;
+}
+
+/* --------------------------------------------------------------------------
+   ៤. ធានាថា អក្សរ ឬមាតិកាខាងក្នុងប្រអប់ អណ្តែតមកនៅខាងលើគេបង្អស់
+   -------------------------------------------------------------------------- */
+.custom-box .content {
+    position: relative;
+    z-index: 2; /* រុញមកលើ z-index 1 របស់ពន្លឺ */
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* ==========================================================================
+   ៥. KEYFRAMES សម្រាប់បង្វិលបន្ទះពន្លឺឱ្យដើរជុំវិញគែម
+   ========================================================================== */
+@keyframes borderRotate {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+
+
+/* កំណត់ទម្រង់ប្រអប់ខាងក្រៅ និងលាក់ផ្នែកដែលលៀនចេញ */
+nav.banner img {
+  position: relative;
+  background: #6140c2; /* ពណ៌ផ្ទៃខាងក្រោយប្រអប់ */
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px;
+  overflow: hidden; /* សំខាន់: ដើម្បីកាត់ពន្លឺឱ្យរត់តែក្នុងរង្វង់ Border */
+  font-family: 'Khmer OS Battambang', sans-serif;
+}
+
+/* កំណត់ទីតាំង Banner */
+.banner {
+    display: flex;
+    justify-content: center;
+    padding: 50px;
+    background-color: #0a090a; /* ពណ៌ខ្មៅជួយឱ្យពន្លឺច្បាស់ */
+}
+
+/* ប្រអប់ផ្ទុកដែលមានពន្លឺ */
+.glow-container {
+    position: relative;
+    width: fit-content; /* ឱ្យទំហំប្រអប់រត់តាមទំហំរូបភាព */
+    height: auto;
+    padding: 5px; /* ចន្លោះសម្រាប់ពន្លឺបង្ហាញ */
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    overflow: hidden; /* កាត់ផ្នែកដែលលៀនចេញ */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* បង្កើតពន្លឺរលោងដែលរត់ជុំវិញ (Layer ខាងក្រោយ) */
+.glow-container::before {
+    content: '';
+    position: absolute;
+    width: 300%;
+    height: 200%;
+    /* ប្ដូរពណ៌ពន្លឺតាមចិត្តនៅទីនេះ */
+    background: conic-gradient(
+        transparent, 
+        #00f0ff, 
+        #7f00ff, 
+        #ff007f, 
+        transparent 30%
+    );
+    animation: rotate 4s linear infinite;
+}
+
+/* ស្រទាប់បាំងខាងក្នុង ដើម្បីឱ្យឃើញតែគែមឆ្មារៗ */
+.glow-container::after {
+    content: '';
+    position: absolute;
+    inset: 4px; /* កម្រាស់របស់ Border (បើដាក់លេខតូច គែមនឹងធំ) */
+    background: #000; /* គួរដាក់ពណ៌ដូច Background របស់ Banner */
+    border-radius: 12px;
+    z-index: 1;
+}
+
+/* កំណត់រូបភាពឱ្យនៅខាងមុខគេបង្អស់ */
+.glow-container img {
+    position: relative;
+    z-index: 2;
+    display: block;
+    max-width: 100%;
+    border-radius: 10px;
+}
+
+/* ចលនាបង្វិល */
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+/* កំណត់ឱ្យ Banner រីកពេញទទឹងអេក្រង់ */
+.banner {
+    width: 100%;
+    overflow: hidden; /* ការពារកុំឱ្យរូបភាពលៀនចេញក្រៅ បើវាធំពេក */
+}
+
+.banner img {
+    width: 100%;      /* បង្ខំឱ្យរូបភាពមានទទឹង ១០០% នៃអេក្រង់ */
+    height: auto;     /* រក្សាសមាមាត្ររូបភាពកុំឱ្យយារ ឬរួមខូចរាង */
+    display: block;   /* លុបចន្លោះទំនេរតូចមួយនៅខាងក្រោមរូបភាព */
+    
+    /* ប្រសិនបើអ្នកចង់កំណត់កម្ពស់ជាក់លាក់ (ឧទាហរណ៍ ៤០០ភិចសែល) 
+       ហើយមិនចង់ឱ្យរូបភាពខូចរាង អាចប្រើកូដ ២ ជួរខាងក្រោម៖ */
+    /* height: 400px; */
+    /* object-fit: cover; */
+}
+/* ១. លុបគែមសៗជុំវិញចោលសិន (សំខាន់ណាស់) */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ២. កំណត់ឱ្យប្រអប់ Banner រត់ពេញទទឹងអេក្រង់ */
+.banner {
+    width: 100%;
+    height: 600px;      /* កន្លែងនេះ៖ បើចង់ឱ្យវែងស្លីម ដាក់លេខកាន់តែតូច (ឧទាហរណ៍ 200px) */
+    overflow: hidden;   /* កាត់ផ្នែកដែលលើសចេញ */
+}
+
+/* ៣. រុញរូបភាពឱ្យលាតវែងតាមប្រអប់ */
+.banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;  /* នេះជាអ្នកជួយឱ្យរូបភាពលាតវែងទៅបានស្អាត មិនរៀល */
+    display: block;
+}
+/* --- ទម្រង់ទូទៅសម្រាប់ប៊ូតុង CTA --- */
+.cta-btn {
+    display: inline-block;
+    background: transparent;
+    color: #ffffff;
+    border: 1px solid #39ff14; /* ពណ៌បៃតងលេចធ្លោ (Neon Green) */
+    padding: 10px 24px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    margin-bottom: 40px;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(57, 255, 20, 0.1);
+}
+
+/* នៅពេលយកម៉ៅស៍ទៅដាក់លើប៊ូតុង CTA */
+.cta-btn:hover {
+    background: #39ff14;
+    color: #06161a; /* ពណ៌អក្សរដូរទៅជាខ្មៅក្រម៉ៅវិញ */
+    box-shadow: 0 0 20px rgba(57, 255, 20, 0.4);
+}
+
+/* --- ផ្នែកផ្នែកខាងក្រោម (Footer) --- */
+.footer-contacts {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* ព័ត៌មានទំនាក់ទំនង (អ៊ីមែល និងលេខទូរស័ព្ទ) */
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: left;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #a0b2b7; /* ពណ៌អក្សរស្រអាប់បន្តិច */
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+}
+
+/* នៅពេលយកម៉ៅស៍ទៅដាក់លើ អ៊ីមែល ឬលេខទូរស័ព្ទ */
+.contact-item:hover {
+    color: #00f2fe; /* ប្តូរទៅពណ៌ខៀវភ្លឺ (Cyan) */
+}
+
+/* ដាក់ពណ៌សទៅលើ Icon ទូរស័ព្ទ និងសំបុត្រ */
+.contact-item i {
+    font-size: 1.1rem;
+    color: #ffffff; 
+}
+
+/* --- ប៊ូតុងបណ្តាញសង្គម (Social Icons) --- */
+.social-icons {
+    display: flex;
+    gap: 12px;
+}
+
+.social-icons a {
+    color: #ffffff; /* ពណ៌ Icon ខាងក្នុងជាពណ៌ស */
+    background: rgba(255, 255, 255, 0.05); /* ពណ៌ផ្ទៃខាងក្រោយរង្វង់ស្រអាប់ */
+    width: 36px;
+    height: 36px;
+    border-radius: 50%; /* ធ្វើឱ្យរង្វង់មូល */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+}
+
+/* នៅពេលយកម៉ៅស៍ទៅដាក់លើ Social Icons នីមួយៗ */
+.social-icons a:hover {
+    background: #00f2fe; /* ផ្ទៃរង្វង់ដូរទៅជាពណ៌ខៀវភ្លឺ (Cyan) */
+    color: #06161a;      /* ពណ៌ Icon ខាងក្នុងដូរទៅជាពណ៌ខ្មៅក្រម៉ៅ */
+    transform: translateY(-3px); /* រំកិលឡើងលើបន្តិចបង្កើត Effect ស្អាត */
+}
